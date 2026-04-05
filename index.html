@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinanceFlow Dashboard</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f4f6;
+  margin: 0;
+  
+}
+
+.container {
+  max-width: 1500px;
+  margin: auto;
+}
+
+.card1 {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.progress {
+  background: #ddd;
+  height: 8px;
+  border-radius: 5px;
+  margin-top: 10px;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #3b82f6;
+  border-radius: 5px;
+}
+
+.text-green {
+  color: green;
+}
+
+.text-red {
+  color: red;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th, .table td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.right {
+  text-align: right;
+}
+
+.small {
+  color: gray;
+  font-size: 14px;
+}
+
+
+/* NAVBAR */
+.navbar {
+   position:sticky;
+   top:0;
+   z-index:1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #eee;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+    background: #1f6ed4;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.brand {
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.sub {
+    font-size: 12px;
+    color: #777;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #eef2ff;
+    color: #1f6ed4;
+    font-size: 13px;
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #e6efff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+ .box {
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+    }
+
+input, button {
+      padding: 8px;
+      margin: 5px;
+}
+
+/* MAIN */
+.container {
+    padding: 40px;
+}
+
+/* HEADER */
+.header small {
+    color: #1f6ed4;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.header h1 {
+    font-size: 48px;
+    margin: 10px 0;
+}
+
+.header p {
+    color: #666;
+    font-size: 18px;
+}
+
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.card {
+    padding: 25px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 20px 25px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.1); /* 10% bigger */
+  transition: 0.3s ease;
+}
+
+
+/* subtle different tints like screenshot */
+.card:nth-child(1) { background: #eef4fb; }
+.card:nth-child(2) { background: #eaf7f1; }
+.card:nth-child(3) { background: #fdeeee; }
+.card:nth-child(4) { background: #e9f7f4; }
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card h3 {
+    font-size: 13px;
+    color: #777;
+    letter-spacing: 1px;
+}
+
+.icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+/* icon colors */
+.blue { background: #d6eaff; color: #1f6ed4; }
+.green { background: #d1f5e0; color: #0a8f55; }
+.red { background: #ffd6d6; color: #c0392b; }
+.soft { background: #d9f5ef; color: #16a085; }
+
+.amount {
+    font-size: 34px;
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+.change {
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+.up {
+    background: #d1f5e0;
+    color: #0a8f55;
+}
+
+.down {
+    background: #ffd6d6;
+    color: #c0392b;
+}
+
+/* RESPONSIVE */
+@media(max-width: 1000px){
+    .cards {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+@media(max-width: 600px){
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+<body>
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="nav-left">
+        <div class="logo">$</div>
+        <div>
+            <div class="brand">FinanceFlow</div>
+            <div class="sub">Personal Finance Dashboard</div>
+        </div>
+    </div>
+    <div class="nav-right">
+        <div class="badge">Admin</div>
+        <div class="badge" style="background:#1f6ed4;color:#fff;">Full Access</div>
+        <div class="avatar">JD</div>
+    </div>
+</div>
+<!-- MAIN -->
+<div class="container">
+    <div class="header">
+        <small>DASHBOARD</small>
+        <h1>Welcome back, John</h1>
+        <p>Here's an overview of your financial activity</p>
+    </div>
+    <div class="cards">
+        <div class="card" >
+            <div class="card-top">
+                <h3>TOTAL BALANCE</h3>
+                <div class="icon blue">💼</div>
+            </div>
+            <div class="amount" id="balance">$0</div>
+            <div class="change up">+12.5% vs last month</div>
+        </div>
+        <div class="card" >
+            <div class="card-top">
+                <h3>INCOME</h3>
+                <div class="icon green">📈</div>
+            </div>
+            <div class="amount" id="income1">$0</div>
+            <div class="change up">+8.2% vs last month</div>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <h3>EXPENSES</h3>
+                <div class="icon red">📉</div>
+            </div>
+            <div class="amount" id="EXPENSES">$0</div>
+            <div class="change down">-3.1% vs last month</div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <h3>SAVINGS</h3>
+                <div class="icon soft">🐷</div>
+            </div>
+            <div class="amount" id="amount1">$0</div>
+            <div class="change up">+15.3% vs last month</div>
+        </div>
+
+    </div>
+    <br>
+   <div class="card1">
+    <h3>Transactions</h3>
+
+    <table class="table">
+      <tr>
+        
+        <th>Description</th>
+        <th>Type</th>
+        <th class="right">Amount</th>
+      </tr>
+      <tbody id="transactionTable">
+        <tr>
+          <td id="dec">-</td>
+          
+          <td id="Type">-</td>
+          <td id="amount4">-</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <br>
+  <div class="box">
+    <h3>Add Transaction</h3>
+
+    <input type="text" id="desc" placeholder="Description">
+    <input type="number" id="amount" placeholder="Amount">
+
+    <select id="type">
+      <option value="income">Income</option>
+      <option value="expense">Expense</option>
+    </select>
+
+    <button onclick="addTransaction()">Add</button>
+  </div>
+
+  <script>
+    let balance = 0;
+    let income = 0;
+    let expense = 0;
+
+    function addTransaction() {
+      let desc = document.getElementById("desc").value;
+      let amount = Number(document.getElementById("amount").value);
+      let type = document.getElementById("type").value;
+      let balance1=document.getElementById("balance");
+      let income1=document.getElementById("income1");
+      let ep1=document.getElementById("EXPENSES");
+       let am1=document.getElementById("amount1");
+    
+      if (desc === "" || amount === 0) {
+        alert("Enter valid data");
+        return;
+      }
+
+      // Update values
+      if (type === "income") {
+        income += amount;
+        balance += amount;
+        income1.textContent=income;
+      } else {
+        expense += amount;
+        balance -= amount;
+        ep1.textContent=expense;
+      }
+      let dec=document.getElementById("dec")
+       dec.textContent=desc;
+      let Type=document.getElementById("Type")
+       Type.textContent=type;
+      let amount4=document.getElementById("amount4")
+       amount4.textContent=amount;
+      av=balance-expense;
+      if(av>0){
+        am1.textContent=av;
+      }else{
+       am1.textContent=0;
+      }
+      balance1.textContent=balance;
+      // Update UI
+      document.getElementById("balance").innerText = balance;
+      document.getElementById("income").innerText = income;
+      document.getElementById("expense").innerText = expense;
+   
+    }
+
+  </script>
+
+  <br>
+  <!-- Top Cards -->
+  <div class="grid grid-3">
+    <div class="card1">
+      <h4>Top Spending</h4>
+      <h2>Housing</h2>
+      <p class="small">$2,800 this month</p>
+      <div class="progress">
+        <div class="progress-bar" style="width:33%"></div>
+      </div>
+      <p class="small">33.3% of total expenses</p>
+    </div>
+
+    <div class="card1">
+      <h4>Monthly Comparison</h4>
+      <h2 class="text-green">+10.8%</h2>
+      <p class="small">More spent than last month</p>
+      <p>This Month: <b>$8,420</b></p>
+      <p>Last Month: <b>$7,600</b></p>
+    </div>
+
+    <div class="card1">
+      <h4>Savings Rate</h4>
+      <h2>32.6%</h2>
+      <p class="text-green">On Track</p>
+      <div class="progress">
+        <div class="progress-bar" style="width:32%"></div>
+      </div>
+      <p class="small">Target: 30%</p>
+    </div>
+
+  </div>
+
+  <br>
+
+  <!-- Second Section -->
+  <div class="grid grid-2">
+
+    <div class="card1">
+      <h4>Daily Average</h4>
+      <h2>$280.68</h2>
+      <p class="small">Average daily spending</p>
+      <p class="text-green">Below your $300 daily budget</p>
+    </div>
+
+    <div class="card1">
+      <h4>Category Breakdown</h4>
+
+      <p>Housing (33.3%) $2,800</p>
+      <div class="progress"><div class="progress-bar" style="width:33%"></div></div>
+
+      <p>Food (17.2%) $1,450</p>
+      <div class="progress"><div class="progress-bar" style="width:17%"></div></div>
+
+      <p>Transport (11.6%) $980</p>
+      <div class="progress"><div class="progress-bar" style="width:11%"></div></div>
+
+      <p>Shopping (21.6%) $1,820</p>
+      <div class="progress"><div class="progress-bar" style="width:21%"></div></div>
+
+      <p>Entertainment (10.3%) $870</p>
+      <div class="progress"><div class="progress-bar" style="width:10%"></div></div>
+
+      <p>Utilities (5.9%) $500</p>
+      <div class="progress"><div class="progress-bar" style="width:6%"></div></div>
+    </div>
+  </div>
+  <br>
+</div>
+</body>
+</html>
